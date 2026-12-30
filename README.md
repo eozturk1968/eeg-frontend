@@ -1,8 +1,13 @@
 # Biopotential front-end
 
-A single-channel circuit for reading the small electrical signals that muscles and the brain produce (EMG, and later EEG). I'm building it from scratch on a breadboard and testing each stage before adding the next.
+A single-channel analog front-end for muscle and brain signals (EMG and EEG), built from individual parts: instrumentation amplifier, active filtering and gain, and a 16-bit converter read by an Arduino. Each stage was built and measured on its own before it was connected to the next.
 
-**Status:** the full signal chain is built. On the first build I measured a gain of 9.2 in the amplifier and about 80 in the op-amp stage, or about 740 in total. I then rebuilt the board with a cleaner layout. I'm now finding out why a muscle squeeze doesn't show up at the output yet.
+| Result | Value |
+|---|---|
+| Total gain (first build) | about 740 (9.2 x 80) |
+| Passband (design) | 16 to 160 Hz |
+| Reference | 1.64 V (target 1.65 V) |
+| Noise at the amplifier output after debugging | about 0.6 mV RMS, down from about 18 mV |
 
 ## How it works
 
@@ -18,22 +23,12 @@ Everything runs from 3.3 V, so the signal sits on a buffered 1.65 V reference an
 | Amplifier | INA333 | gain of 10 | gain of 9.2 |
 | High-pass | 10 nF, 1 MOhm | 16 Hz | blocks DC |
 | Gain stage | LMC6482, 1 MOhm and 10 kOhm | gain of 101 | gain of 80 |
-| Low-pass | 100 kOhm, 10 nF | 160 Hz | not swept yet |
+| Low-pass | 100 kOhm, 10 nF | 160 Hz | frequency response not swept |
 | Converter | ADS1115, 16-bit, differential | up to 860 samples/s | I2C checked with a logic analyzer |
 
 The filters keep roughly 16 to 160 Hz, which covers much of the muscle signal and blocks the slow drift from the electrodes.
 
-## Roadmap
-
-- [x] Read the converter over I2C and check it with a logic analyzer
-- [x] Set and measure the amplifier gain
-- [x] Build the reference, filters and gain stage, and read the output with the converter
-- [ ] See a muscle signal (EMG) from the forearm
-- [ ] Heartbeat (ECG)
-- [ ] Alpha waves (EEG), which are far smaller than muscle signals
-- [ ] Schematic and PCB in KiCad
-
-## Results so far
+## Build and test
 
 ### Step 1: converter
 
@@ -90,11 +85,14 @@ The amplifier wiring and gain tuning are in the [step 2 notes](docs/step2/step2_
 
 - `firmware/`: Arduino code
 - `docs/`: notes, photos and captures for each step
-- `hardware/` and `analysis/`: empty for now, for the schematic and the Python code
+
+## Current status
+
+The electronics are built and measured as described above. Recording from electrodes is still in progress: the board was rebuilt with a cleaner layout, and a forearm muscle signal has not been captured yet.
 
 ## Safety
 
-This is a learning project, not a medical device. When electrodes are on a person, run it from a battery or a laptop that is unplugged from the wall.
+This is not a medical device. When electrodes are on a person, run it from a battery or a laptop that is unplugged from the wall.
 
 ## License
 
