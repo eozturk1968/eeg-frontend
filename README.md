@@ -88,7 +88,7 @@ The amplifier wiring and gain tuning are in the [step 2 notes](docs/step2/step2_
 
 ## Current status
 
-The electronics are built and measured as described above. Recording from electrodes is still in progress: the board was rebuilt with a cleaner layout, and a forearm muscle signal has not been captured yet.
+The electronics are built and measured as described above. Recording from electrodes is still in progress: after the board was rebuilt with a cleaner layout, stage 2 measured a gain near 5 instead of the 80 from the first build. A forearm muscle signal has not been captured yet.
 
 ## Safety
 
